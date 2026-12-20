@@ -19,7 +19,7 @@ input.addEventListener("change", async () => {
       data: new Uint8Array(await file.arrayBuffer())
     }).promise;
     pageCount = pdf.numPages;
-    await pdf.destroy();
+    await pdf.cleanup();
     orderInput.value = Array.from({ length: pageCount }, (_, i) => i + 1).join(",");
     orderInput.disabled = button.disabled = false;
     status.textContent = `Loaded ${pageCount} pages. Edit the sequence to reorder them.`;

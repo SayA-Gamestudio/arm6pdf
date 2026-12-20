@@ -21,7 +21,7 @@ input.addEventListener("change", async () => {
     const data = new Uint8Array(await selectedFile.arrayBuffer());
     const pdf = await pdfjsLib.getDocument({ data }).promise;
     pageCount = pdf.numPages;
-    await pdf.destroy();
+    await pdf.cleanup();
 
     const fragment = document.createDocumentFragment();
     for (let page = 1; page <= pageCount; page++) {

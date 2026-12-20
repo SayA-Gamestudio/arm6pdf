@@ -1,5 +1,7 @@
 # ARM6PDF
 
+> Note: The install script currently only works for Debian based systems
+
 ## Layout
 
 ```

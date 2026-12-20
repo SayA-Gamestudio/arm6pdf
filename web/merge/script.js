@@ -32,7 +32,7 @@ button.addEventListener("click", async () => {
       // Validate and count pages with PDF.js before copying with pdf-lib.
       const check = await pdfjsLib.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
       const count = check.numPages;
-      await check.destroy();
+      await check.cleanup();
       const source = await PDFLib.PDFDocument.load(bytes);
       const pages = await merged.copyPages(source, Array.from({ length: count }, (_, i) => i));
       pages.forEach(page => merged.addPage(page));

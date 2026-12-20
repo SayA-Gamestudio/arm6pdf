@@ -20,7 +20,7 @@ input.addEventListener("change", async () => {
       data: new Uint8Array(await file.arrayBuffer())
     }).promise;
     pageCount = pdf.numPages;
-    await pdf.destroy();
+    await pdf.cleanup();
     rangesInput.disabled = degreesInput.disabled = button.disabled = false;
     status.textContent = `Loaded ${pageCount} pages.`;
   } catch (error) {
