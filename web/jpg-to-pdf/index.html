@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG to PDF - arm6pdf</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <main>
+        <h1>JPG to PDF</h1>
+        <p>Select JPG or PNG images to combine into a PDF.</p>
+
+        <input
+            type="file"
+            id="image-input"
+            accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+            multiple
+        >
+
+        <ol id="file-list"></ol>
+
+        <button id="create-button" disabled>
+            Create PDF
+        </button>
+
+        <p id="status"></p>
+    </main>
+
+    <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

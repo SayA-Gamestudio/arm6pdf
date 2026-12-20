@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to JPG - arm6pdf</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <main>
+        <h1>PDF to JPG</h1>
+        <p>Convert every PDF page into a JPG image.</p>
+
+        <input
+            type="file"
+            id="pdf-input"
+            accept="application/pdf,.pdf"
+        >
+
+        <p>
+            Quality:
+            <select id="quality">
+                <option value="0.7">Low</option>
+                <option value="0.85" selected>Medium</option>
+                <option value="0.95">High</option>
+            </select>
+        </p>
+
+        <p>
+            Resolution:
+            <select id="scale">
+                <option value="1">1x</option>
+                <option value="1.5" selected>1.5x</option>
+                <option value="2">2x</option>
+            </select>
+        </p>
+
+        <button id="convert-button" disabled>
+            Convert to JPG
+        </button>
+
+        <p id="status"></p>
+    </main>
+
+    <script src="../vendor/jszip/jszip.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
