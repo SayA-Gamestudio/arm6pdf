@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>arm6pdf - Split PDF</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="../">arm6pdf</a></h1>
+        <p>Split PDF</p>
+    </header>
+
+    <main>
+        <a href="../">← Back to tools</a>
+
+        <h2>Split PDF</h2>
+        <p>Select the pages to include in your new PDF.</p>
+
+        <input type="file" id="pdf-input" accept=".pdf,application/pdf">
+
+        <p id="document-info"></p>
+
+        <section>
+            <label for="page-ranges">Page numbers and ranges</label>
+
+            <input
+                type="text"
+                id="page-ranges"
+                placeholder="3,5-8,10"
+            >
+
+            <p>Example: 3,5-8,10</p>
+
+            <button id="split-button" disabled>Create PDF</button>
+        </section>
+
+        <section id="result-section" hidden>
+            <h3>Finished</h3>
+            <p id="result-info"></p>
+            <button id="download-button">Download PDF</button>
+        </section>
+
+        <p id="status"></p>
+    </main>
+
+    <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

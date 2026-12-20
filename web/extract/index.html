@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>arm6pdf - Extract Pages</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="../">arm6pdf</a></h1>
+        <p>Extract pages</p>
+    </header>
+
+    <main>
+        <a href="../">← Back to tools</a>
+
+        <h2>Extract pages</h2>
+        <p>Select the pages you want to keep in your new PDF.</p>
+
+        <input type="file" id="pdf-input" accept=".pdf,application/pdf">
+
+        <p id="document-info"></p>
+
+        <section id="page-section" hidden>
+            <div id="page-list"></div>
+            <button id="extract-button" disabled>
+                Extract selected pages
+            </button>
+        </section>
+
+        <section id="result-section" hidden>
+            <h3>Finished</h3>
+            <p id="result-info"></p>
+            <button id="download-button">Download PDF</button>
+        </section>
+
+        <p id="status"></p>
+    </main>
+
+    <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

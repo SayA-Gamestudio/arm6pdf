@@ -1,0 +1,97 @@
+:root {
+    --primary: #3659d9;
+    --border: #dddddd;
+    --muted: #777777;
+    --background: #f5f6f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: #222222;
+}
+
+header {
+    padding: 20px 30px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+}
+
+header a,
+main a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+section {
+    margin-top: 25px;
+}
+
+input[type="file"],
+input[type="text"] {
+    display: block;
+    margin: 12px 0;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+button {
+    padding: 11px 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#result-section {
+    padding: 20px;
+    margin-top: 25px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#status {
+    color: var(--muted);
+}
+
+.page-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    margin: 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
