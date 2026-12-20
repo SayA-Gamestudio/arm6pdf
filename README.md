@@ -3,7 +3,7 @@
 ## Layout
 
 ```
-arm6pdf/
+/var/www/html/arm6pdf/
 ├── index.html
 │
 ├── css/

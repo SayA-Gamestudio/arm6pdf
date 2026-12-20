@@ -1,44 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>arm6pdf - Merge PDFs</title>
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merge PDFs - arm6pdf</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header>
-        <h1><a href="../">arm6pdf</a></h1>
-        <p>Merge PDFs</p>
-    </header>
-
-    <main>
-        <a href="../">← Back to tools</a>
-
-        <h2>Merge PDFs</h2>
-        <p>Select the PDF files you want to combine.</p>
-
-        <input
-            type="file"
-            id="pdf-input"
-            accept=".pdf,application/pdf"
-            multiple
-        >
-
-        <p id="document-info"></p>
-
-        <button id="merge-button" disabled>Merge PDFs</button>
-
-        <section id="result-section" hidden>
-            <h3>Finished</h3>
-            <p id="result-info"></p>
-            <button id="download-button">Download PDF</button>
-        </section>
-
-        <p id="status"></p>
-    </main>
-
-    <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
-    <script type="module" src="./script.js"></script>
+  <main>
+    <h1>Merge PDFs</h1>
+    <p>Select two or more PDF files. They will be merged in the order shown.</p>
+    <input id="pdf-input" type="file" accept="application/pdf,.pdf" multiple>
+    <ol id="file-list"></ol>
+    <button id="merge-button" disabled>Merge PDFs</button>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script type="module" src="./script.js"></script>
 </body>
 </html>

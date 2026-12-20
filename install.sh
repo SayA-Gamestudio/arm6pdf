@@ -10,4 +10,6 @@ sudo apt install -y lighttpd || exit 1
 sudo sh ./install_vendor.sh
 
 # Copy web pages
-sudo cp -r ./web/ "$install_path/"
+sudo cp -r "./web/*" "$install_path/"
+
+echo "Done. Navigate to http://localhost/arm6pdf to see the result"

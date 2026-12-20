@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reorder pages - arm6pdf</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Reorder pages</h1>
+    <p>Enter the new page order. Example: <code>3,1,2,4</code> moves page 3 to the front.</p>
+    <input id="pdf-input" type="file" accept="application/pdf">
+    <p>New order: <input id="page-order" type="text" placeholder="3,1,2,4" disabled></p>
+    <button id="reorder-button" disabled>Create reordered PDF</button>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

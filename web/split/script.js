@@ -1,146 +1,79 @@
 import * as pdfjsLib from "../vendor/pdfjs/build/pdf.mjs";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "/arm6pdf/vendor/pdfjs/build/pdf.worker.mjs";
+  "/arm6pdf/vendor/pdfjs/build/pdf.worker.mjs";
 
-const { PDFDocument } = window.PDFLib;
-
-const fileInput = document.getElementById("pdf-input");
-const documentInfo = document.getElementById("document-info");
-const rangeInput = document.getElementById("page-ranges");
-const splitButton = document.getElementById("split-button");
-const resultSection = document.getElementById("result-section");
-const resultInfo = document.getElementById("result-info");
-const downloadButton = document.getElementById("download-button");
+const input = document.getElementById("pdf-input");
+const rangesInput = document.getElementById("page-ranges");
+const button = document.getElementById("split-button");
 const status = document.getElementById("status");
-
-let originalBytes = null;
 let pageCount = 0;
-let outputBlob = null;
 
-// Load PDF
-fileInput.addEventListener("change", async () => {
-    const file = fileInput.files[0];
-
-    if (!file) return;
-
-    try {
-        status.textContent = "Loading PDF...";
-        splitButton.disabled = true;
-        resultSection.hidden = true;
-
-        originalBytes = await file.arrayBuffer();
-
-        const loadingTask = pdfjsLib.getDocument({
-            data: new Uint8Array(originalBytes.slice(0))
-        });
-
-        const pdf = await loadingTask.promise;
-        pageCount = pdf.numPages;
-
-        await pdf.destroy();
-
-        documentInfo.textContent =
-            `${file.name} - ${pageCount} pages`;
-
-        splitButton.disabled = false;
-        status.textContent = "";
-
-    } catch (error) {
-        console.error(error);
-        status.textContent = "Failed to load PDF.";
-    }
+input.addEventListener("change", async () => {
+  pageCount = 0;
+  rangesInput.disabled = true;
+  button.disabled = true;
+  status.textContent = "";
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    const pdf = await pdfjsLib.getDocument({
+      data: new Uint8Array(await file.arrayBuffer())
+    }).promise;
+    pageCount = pdf.numPages;
+    await pdf.destroy();
+    rangesInput.disabled = false;
+    button.disabled = false;
+    status.textContent = `Loaded ${pageCount} pages.`;
+  } catch (error) {
+    status.textContent = `Could not read PDF: ${error.message}`;
+  }
 });
 
-// Parse page ranges
-function parsePageRanges(input) {
-    const parts = input.split(",").map(part => part.trim());
-
-    if (!input.trim() || parts.some(part => !part)) {
-        throw new Error("Enter valid page numbers or ranges.");
+function parseRanges(value, total) {
+  if (!value.trim()) throw new Error("Enter at least one page or range.");
+  const result = [];
+  const seen = new Set();
+  for (const part of value.split(",")) {
+    const match = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (!match) throw new Error(`Invalid page range: ${part}`);
+    const start = Number(match[1]);
+    const end = match[2] ? Number(match[2]) : start;
+    if (start < 1 || end < start || end > total)
+      throw new Error(`Invalid range: ${part}. This PDF has ${total} pages.`);
+    for (let page = start; page <= end; page++) {
+      if (seen.has(page)) throw new Error(`Page ${page} is listed more than once.`);
+      seen.add(page);
+      result.push(page - 1);
     }
-
-    const pages = [];
-
-    for (const part of parts) {
-        const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-
-        if (!match) {
-            throw new Error(`Invalid range: ${part}`);
-        }
-
-        const start = Number(match[1]);
-        const end = match[2] ? Number(match[2]) : start;
-
-        if (
-            start < 1 ||
-            end < start ||
-            end > pageCount
-        ) {
-            throw new Error(`Invalid page range: ${part}`);
-        }
-
-        for (let page = start; page <= end; page++) {
-            pages.push(page - 1);
-        }
-    }
-
-    if (new Set(pages).size !== pages.length) {
-        throw new Error("Duplicate pages or overlapping ranges.");
-    }
-
-    return pages;
+  }
+  return result;
 }
 
-// Create PDF
-splitButton.addEventListener("click", async () => {
-    try {
-        splitButton.disabled = true;
-        splitButton.textContent = "Processing...";
-
-        const selectedPages = parsePageRanges(rangeInput.value);
-
-        const sourcePdf = await PDFDocument.load(originalBytes);
-        const newPdf = await PDFDocument.create();
-
-        const copiedPages = await newPdf.copyPages(
-            sourcePdf,
-            selectedPages
-        );
-
-        copiedPages.forEach(page => newPdf.addPage(page));
-
-        const pdfBytes = await newPdf.save();
-
-        outputBlob = new Blob([pdfBytes], {
-            type: "application/pdf"
-        });
-
-        resultInfo.textContent =
-            `Created a PDF containing ${selectedPages.length} pages.`;
-
-        resultSection.hidden = false;
-        status.textContent = "";
-
-    } catch (error) {
-        console.error(error);
-        status.textContent = error.message || "Failed to create PDF.";
-    } finally {
-        splitButton.disabled = false;
-        splitButton.textContent = "Create PDF";
-    }
+button.addEventListener("click", async () => {
+  const file = input.files[0];
+  if (!file) return;
+  button.disabled = true;
+  try {
+    const indices = parseRanges(rangesInput.value, pageCount);
+    const source = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+    const output = await PDFLib.PDFDocument.create();
+    const pages = await output.copyPages(source, indices);
+    pages.forEach(page => output.addPage(page));
+    downloadPdf(await output.save(), "selected-pages.pdf");
+    status.textContent = `Created PDF with ${indices.length} pages.`;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
 });
 
-// Download PDF
-downloadButton.addEventListener("click", () => {
-    if (!outputBlob) return;
-
-    const url = URL.createObjectURL(outputBlob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "split.pdf";
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+function downloadPdf(bytes, filename) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

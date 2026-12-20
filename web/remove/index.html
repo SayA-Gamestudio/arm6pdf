@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove pages - arm6pdf</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Remove pages</h1>
+    <p>Enter the pages to remove, for example: <code>2,5-7</code>.</p>
+    <input id="pdf-input" type="file" accept="application/pdf">
+    <p>Pages to remove: <input id="page-ranges" type="text" placeholder="2,5-7" disabled></p>
+    <button id="remove-button" disabled>Remove pages</button>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
